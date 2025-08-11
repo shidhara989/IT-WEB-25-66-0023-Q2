@@ -1,0 +1,49 @@
+SQL QUERIES AND RESULTS
+
+A. Get all the information of all Students.
+Query:
+SELECT * FROM Students;
+
+B. Select student id, name and city from students who are from 'Kandy'.
+Query:
+SELECT StudentId, Name, City FROM Students WHERE City = 'Kandy';
+
+
+C. Update the City as 'Galle' of the student whose id equals to 4.
+Query:
+UPDATE Students SET City = 'Galle' WHERE StudentId = 4;
+
+
+D. Get all the information of all students with their course names.
+Query:
+SELECT s.StudentId, s.Name, s.City, s.CourseId, c.Name AS CourseName
+FROM Students s
+INNER JOIN Courses c ON s.CourseId = c.CourseId;
+
+
+Additional Useful Queries:
+
+1. Count students by city:
+SELECT City, COUNT(*) AS StudentCount
+FROM Students
+GROUP BY City
+ORDER BY StudentCount DESC;
+
+2. Count students by course:
+SELECT c.Name AS CourseName, COUNT(s.StudentId) AS StudentCount
+FROM Courses c
+LEFT JOIN Students s ON c.CourseId = s.CourseId
+GROUP BY c.CourseId, c.Name
+ORDER BY StudentCount DESC;
+
+3. Find courses with no students:
+SELECT c.CourseId, c.Name, c.LecturerName
+FROM Courses c
+LEFT JOIN Students s ON c.CourseId = s.CourseId
+WHERE s.StudentId IS NULL;
+
+4. Get students with their lecturer information:
+SELECT s.StudentId, s.Name, s.City, c.Name AS CourseName, c.LecturerName
+FROM Students s
+INNER JOIN Courses c ON s.CourseId = c.CourseId
+ORDER BY s.Name;
