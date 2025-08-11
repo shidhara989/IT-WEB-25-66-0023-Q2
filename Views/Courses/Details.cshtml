@@ -1,0 +1,68 @@
+@model StudentManagementSystem.Models.Course
+
+@{
+    ViewData["Title"] = "Course Details";
+}
+
+<h1>Course Details</h1>
+
+<div class="card mb-4">
+    <div class="card-header">
+        <h4>Course Information</h4>
+    </div>
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Course ID</dt>
+            <dd class="col-sm-9">@Model.CourseId</dd>
+            
+            <dt class="col-sm-3">Name</dt>
+            <dd class="col-sm-9">@Model.Name</dd>
+            
+            <dt class="col-sm-3">Lecturer Name</dt>
+            <dd class="col-sm-9">@Model.LecturerName</dd>
+            
+            <dt class="col-sm-3">Students Enrolled</dt>
+            <dd class="col-sm-9">@Model.Students.Count</dd>
+        </dl>
+    </div>
+    <div class="card-footer">
+        <a asp-action="Edit" asp-route-id="@Model.CourseId" class="btn btn-warning">Edit</a>
+        <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+    </div>
+</div>
+
+@if (Model.Students.Any())
+{
+    <div class="card">
+        <div class="card-header">
+            <h4>Enrolled Students</h4>
+        </div>
+        <div class="card-body">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Name</th>
+                        <th>City</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var student in Model.Students)
+                    {
+                        <tr>
+                            <td>@student.StudentId</td>
+                            <td>@student.Name</td>
+                            <td>@student.City</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-info">
+        No students are currently enrolled in this course.
+    </div>
+} 
